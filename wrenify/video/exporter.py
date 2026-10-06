@@ -16,7 +16,8 @@ from typing import Optional
 import numpy as np
 from loguru import logger
 
-from wrenify.core.config import CONFIG, EXPORT_DIR
+from wrenify.core.config import CONFIG
+from wrenify.core.paths import EXPORTS_DIR
 from wrenify.video.camera import Frame
 
 
@@ -33,7 +34,7 @@ class VideoExporter:
     """
 
     def __init__(self, output_dir: Optional[Path] = None) -> None:
-        self.output_dir = output_dir or EXPORT_DIR
+        self.output_dir = output_dir or EXPORTS_DIR
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
     def export(
