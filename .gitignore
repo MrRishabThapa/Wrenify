@@ -22,10 +22,10 @@ env/
 .env.local
 
 # Project outputs
-exports/*
-!exports/.gitkeep
-models/*
-!models/.gitkeep
+data/exports/*
+!data/exports/.gitkeep
+data/models/*
+!data/models/.gitkeep
 /recordings/
 *.wav
 *.mp3
