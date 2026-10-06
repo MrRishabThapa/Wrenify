@@ -162,12 +162,13 @@ def _download_whisper_model() -> bool:
 def _create_folders() -> None:
     """Create app folders."""
     from wrenify.core.config import ROOT_DIR
+    from wrenify.core.paths import EXPORTS_DIR, MODELS_DIR, SONGS_DIR
 
     folders = [
-        ROOT_DIR / "songs",
+        SONGS_DIR,
         ROOT_DIR / "recordings",
-        ROOT_DIR / "exports",
-        ROOT_DIR / "models",
+        EXPORTS_DIR,
+        MODELS_DIR,
     ]
 
     for folder in folders:
