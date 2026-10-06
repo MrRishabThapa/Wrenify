@@ -122,7 +122,7 @@ class UpdateCheckWorker(QObject):
 class UpdateDownloadWorker(QObject):
     """
     Downloads the update zip in a background thread and updates app files.
-    PRESERVES: songs/, recordings/, models/, .env
+    PRESERVES: data/, recordings/, .env
     """
 
     # Signals: (progress_percent, bytes_downloaded, total_bytes, speed_str)
@@ -206,7 +206,7 @@ class UpdateDownloadWorker(QObject):
             source_root = subdirs[0]
 
         # Copy over code files ONLY, ignoring user data
-        PROTECTED_NAMES = {"songs", "recordings", "models", ".env", ".venv"}
+        PROTECTED_NAMES = {"data", "recordings", ".env", ".venv"}
 
         for item in source_root.iterdir():
             if item.name in PROTECTED_NAMES:
