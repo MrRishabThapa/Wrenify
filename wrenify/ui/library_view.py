@@ -12,14 +12,11 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from wrenify.core.config import ROOT_DIR
+from wrenify.core.paths import SONGS_DIR
 from wrenify.songs.song import Song
 from wrenify.ui.theme import THEME
 from wrenify.ui.widgets.glass import PillButton
 from wrenify.ui.widgets.song_card import SongCard
-
-SONGS_DIR = ROOT_DIR / "songs"
-
 
 class LibraryView(QWidget):
     """Grid of song cards. Click card to launch karaoke."""
@@ -78,7 +75,7 @@ class LibraryView(QWidget):
         layout.addWidget(scroll, stretch=1)
 
     def reload_songs(self) -> None:
-        """Rescan songs/ folder and rebuild grid."""
+        """Rescan data/songs/ folder and rebuild grid."""
         while self.grid_layout.count():
             item = self.grid_layout.takeAt(0)
             if item.widget():
@@ -110,7 +107,7 @@ class LibraryView(QWidget):
             self.grid_layout.addWidget(card, row, col)
 
     def _scan_songs(self) -> list[Song]:
-        """Load all valid songs from songs/ folder."""
+        """Load all valid songs from data/songs/ folder."""
         songs = []
         if not SONGS_DIR.exists():
             return songs
