@@ -96,9 +96,9 @@ def library() -> None:
     """List all imported songs."""
     import json
 
-    from wrenify.core.config import ROOT_DIR
+    from wrenify.core.paths import SONGS_DIR
 
-    songs_dir = ROOT_DIR / "songs"
+    songs_dir = SONGS_DIR
     if not songs_dir.exists():
         console.print("[yellow]No songs yet. Import via UI or `wrenify import`[/yellow]")
         return
