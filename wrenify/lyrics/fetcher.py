@@ -24,6 +24,8 @@ from typing import Optional
 import syncedlyrics
 from loguru import logger
 
+from wrenify.core.paths import EXPORTS_DIR
+
 
 @dataclass
 class LyricsSearchResult:
@@ -209,6 +211,6 @@ if __name__ == "__main__":
     if save == "y":
         ext = "lrc" if result.is_synced else "txt"
         filename = f"{artist.lower().replace(' ', '-')}_{title.lower().replace(' ', '-')}.{ext}"
-        output = Path("exports") / filename
+        output = EXPORTS_DIR / filename
         fetcher.save_to_file(result, output)
         console.print(f"[green]Saved to {output}[/green]")
