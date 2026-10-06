@@ -54,7 +54,7 @@ cat > "${BUILD_DIR}/AppRun" << 'ENDOFAPPRUN'
 HERE="$(dirname "$(readlink -f "${0}")")"
 export PYTHONPATH="${HERE}/usr/lib/python3.11/site-packages:${PYTHONPATH}"
 export LD_LIBRARY_PATH="${HERE}/usr/lib:${LD_LIBRARY_PATH}"
-exec python3 -m wrenify "$@"
+exec python3 -m wrenify.ui.main "$@"
 ENDOFAPPRUN
 chmod +x "${BUILD_DIR}/AppRun"
 
