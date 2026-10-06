@@ -2,7 +2,7 @@
 Wrenify — Full song import pipeline.
 
 Input:  Any song file (MP3/WAV with vocals)
-Output: songs/<artist>_<title>/
+Output: data/songs/<artist>_<title>/
             instrumental.wav   (clean karaoke track)
             vocals.wav         (isolated singing)
             lyrics.lrc         (perfectly timestamped)
@@ -22,13 +22,10 @@ from typing import Callable, Optional
 
 from loguru import logger
 
-from wrenify.core.config import ROOT_DIR
+from wrenify.core.paths import SONGS_DIR
 from wrenify.songs.lrc_generator import LRCGenerator, LRCGeneratorConfig
 from wrenify.songs.song import Song
 from wrenify.songs.vocal_separator import VocalSeparator
-
-SONGS_DIR = ROOT_DIR / "songs"
-
 
 class FullSongImporter:
     """
