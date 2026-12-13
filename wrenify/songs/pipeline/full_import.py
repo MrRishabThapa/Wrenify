@@ -241,7 +241,8 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         console.print(
             "[red]Usage:[/red] "
-            "python -m wrenify.songs.full_import <song.mp3 or YouTube URL>"
+            "python -m wrenify.songs.pipeline.full_import "
+            "<song.mp3 or YouTube URL>"
         )
         sys.exit(1)
 
