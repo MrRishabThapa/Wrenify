@@ -16,7 +16,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from wrenify.songs.full_import import FullSongImporter
+from wrenify.songs.pipeline.full_import import FullSongImporter
 from wrenify.ui.theme import THEME
 from wrenify.ui.widgets.glass import GlassCard, PillButton
 from wrenify.ui.widgets.log_panel import LogPanel
@@ -52,7 +52,7 @@ class ImportWorker(QObject):
                 self.log_line.emit(f"Downloading: {self.audio_source}", "INFO")
                 self.progress.emit("Downloading from YouTube...", 5)
 
-                from wrenify.songs.full_import import download_song_from_url
+                from wrenify.songs.pipeline.full_import import download_song_from_url
 
                 tmp_dir = Path(tempfile.mkdtemp(prefix="wrenify_import_"))
                 info = download_song_from_url(self.audio_source, tmp_dir)
