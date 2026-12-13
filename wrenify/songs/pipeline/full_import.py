@@ -25,7 +25,7 @@ from loguru import logger
 from wrenify.core.paths import SONGS_DIR
 from wrenify.songs.pipeline.lrc_generator import LRCGenerator, LRCGeneratorConfig
 from wrenify.songs.song import Song
-from wrenify.songs.vocal_separator import VocalSeparator
+from wrenify.songs.pipeline.vocal_separator import VocalSeparator
 
 class FullSongImporter:
     """
