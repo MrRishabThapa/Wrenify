@@ -27,7 +27,7 @@ from wrenify.ui.screens.karaoke_view import KaraokeView
 from wrenify.ui.screens.library_view import LibraryView
 from wrenify.ui.pre_karaoke_view import PreKaraokeView
 from wrenify.ui.screens.recordings_view import RecordingsView
-from wrenify.ui.results_view import SessionEndView
+from wrenify.ui.screens.results_view import SessionEndView
 from wrenify.ui.theme import THEME, global_stylesheet
 from wrenify.ui.widgets import (
     LOGO_PATH,
@@ -391,7 +391,7 @@ class MainWindow(QMainWindow):
             and self.session._recorded_audio
         )
 
-        from wrenify.ui.results_view import SessionEndView
+        from wrenify.ui.screens.results_view import SessionEndView
 
         self.end_view = SessionEndView(
             song=self._pending_song,
@@ -414,7 +414,7 @@ class MainWindow(QMainWindow):
         """Remove and clean up transient views from the stack to prevent memory leaks."""
         from wrenify.ui.screens.karaoke_view import KaraokeView
         from wrenify.ui.pre_karaoke_view import PreKaraokeView
-        from wrenify.ui.results_view import SessionEndView
+        from wrenify.ui.screens.results_view import SessionEndView
 
         # Iterate backwards through stack
         for i in range(self.stack.count() - 1, -1, -1):
