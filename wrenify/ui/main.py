@@ -50,7 +50,7 @@ def import_song(audio_path: str, title: str, artist: str, album: str) -> None:
     """Import a song via CLI (advanced users)."""
     from rich.progress import Progress, SpinnerColumn, TextColumn
 
-    from wrenify.songs.full_import import FullSongImporter
+    from wrenify.songs.pipeline.full_import import FullSongImporter
 
     importer = FullSongImporter()
 
