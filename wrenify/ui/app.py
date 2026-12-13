@@ -25,7 +25,7 @@ from wrenify.songs.song import Song
 from wrenify.ui.screens.import_view import ImportView
 from wrenify.ui.screens.karaoke_view import KaraokeView
 from wrenify.ui.screens.library_view import LibraryView
-from wrenify.ui.pre_karaoke_view import PreKaraokeView
+from wrenify.ui.screens.pre_karaoke_view import PreKaraokeView
 from wrenify.ui.screens.recordings_view import RecordingsView
 from wrenify.ui.screens.results_view import SessionEndView
 from wrenify.ui.theme import THEME, global_stylesheet
@@ -357,7 +357,7 @@ class MainWindow(QMainWindow):
 
     def launch_karaoke_with_song(self, song: Song) -> None:
         """Show the ready screen for a fully-loaded Song."""
-        from wrenify.ui.pre_karaoke_view import PreKaraokeView
+        from wrenify.ui.screens.pre_karaoke_view import PreKaraokeView
 
         self._cleanup_transient_views()
         self._pending_song = song
@@ -413,7 +413,7 @@ class MainWindow(QMainWindow):
     def _cleanup_transient_views(self) -> None:
         """Remove and clean up transient views from the stack to prevent memory leaks."""
         from wrenify.ui.screens.karaoke_view import KaraokeView
-        from wrenify.ui.pre_karaoke_view import PreKaraokeView
+        from wrenify.ui.screens.pre_karaoke_view import PreKaraokeView
         from wrenify.ui.screens.results_view import SessionEndView
 
         # Iterate backwards through stack
