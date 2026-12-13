@@ -263,7 +263,7 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         console.print(
             "[red]Usage:[/red] "
-            "python -m wrenify.songs.lrc_generator <audio.wav> "
+            "python -m wrenify.songs.pipeline.lrc_generator <audio.wav> "
             "[\"title\"] [\"artist\"]"
         )
         sys.exit(1)
