@@ -22,7 +22,7 @@ from wrenify.core.config import CONFIG
 from wrenify.core.updater import KoushinEngine, UpdateCheckWorker, UpdateInfo
 from wrenify.karaoke.session import KaraokeSession
 from wrenify.songs.song import Song
-from wrenify.ui.import_view import ImportView
+from wrenify.ui.screens.import_view import ImportView
 from wrenify.ui.karaoke_view import KaraokeView
 from wrenify.ui.library_view import LibraryView
 from wrenify.ui.pre_karaoke_view import PreKaraokeView
