@@ -26,7 +26,7 @@ from wrenify.ui.screens.import_view import ImportView
 from wrenify.ui.screens.karaoke_view import KaraokeView
 from wrenify.ui.screens.library_view import LibraryView
 from wrenify.ui.pre_karaoke_view import PreKaraokeView
-from wrenify.ui.recordings_view import RecordingsView
+from wrenify.ui.screens.recordings_view import RecordingsView
 from wrenify.ui.results_view import SessionEndView
 from wrenify.ui.theme import THEME, global_stylesheet
 from wrenify.ui.widgets import (
