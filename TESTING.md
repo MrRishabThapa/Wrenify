@@ -55,7 +55,7 @@ effect-processed (FX) versions of the input.
 
 ```bash
 poetry run python -m wrenify.video.camera                # live preview (q to quit)
-poetry run python -m wrenify.video.exporter              # 5s recording -> exports/*.mp4
+poetry run python -m wrenify.video.exporter              # 5s recording -> data/exports/*.mp4
 ```
 
 Expected: preview shows webcam feed with FPS overlay; export produces a
@@ -68,7 +68,7 @@ poetry run python -m wrenify.speech.recognizer test.wav  # batch, word timestamp
 poetry run python -m wrenify.speech.streaming            # 15s live, ~1-2s delay
 ```
 
-First run downloads the Whisper `base` model (~74MB) to `models/whisper/`.
+First run downloads the Whisper `base` model (~74MB) to `data/models/whisper/`.
 Subsequent runs load from cache.
 
 Expected: word-level timestamp table; streaming shows words in green with
@@ -82,14 +82,14 @@ watch -n 1 'free -h | head -2'   # RAM should stay under 3GB
 
 ```bash
 poetry run python -m wrenify.lyrics.parser               # built-in sample LRC
-poetry run python -m wrenify.lyrics.parser exports/coldplay_yellow.lrc  # real file
+poetry run python -m wrenify.lyrics.parser data/exports/coldplay_yellow.lrc  # real file
 poetry run python -m wrenify.lyrics.fetcher "Yellow" "Coldplay"         # live fetch
 poetry run python -m wrenify.lyrics.phonetic             # stretching table
 ```
 
 Expected: parser shows metadata + timed lines with correct lookup at
 various positions; fetcher returns synced LRC (type `y` to save to
-`exports/`); phonetic shows words stretched proportional to duration.
+`data/exports/`); phonetic shows words stretched proportional to duration.
 
 ### UI
 

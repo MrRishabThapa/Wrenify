@@ -28,7 +28,7 @@ from PyQt6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QWidget
 
 from wrenify.karaoke.session import KaraokeSession
 from wrenify.karaoke.timeline import WordDisplayState
-from wrenify.ui.voice_visualizer import VoiceVisualizer
+from wrenify.ui.widgets.voice_visualizer import VoiceVisualizer
 
 WORD_COLORS = {
     WordDisplayState.PAST:     QColor(76, 217, 100, 160),   # Dim green

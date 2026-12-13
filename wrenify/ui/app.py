@@ -22,12 +22,12 @@ from wrenify.core.config import CONFIG
 from wrenify.core.updater import KoushinEngine, UpdateCheckWorker, UpdateInfo
 from wrenify.karaoke.session import KaraokeSession
 from wrenify.songs.song import Song
-from wrenify.ui.import_view import ImportView
-from wrenify.ui.karaoke_view import KaraokeView
-from wrenify.ui.library_view import LibraryView
-from wrenify.ui.pre_karaoke_view import PreKaraokeView
-from wrenify.ui.recordings_view import RecordingsView
-from wrenify.ui.results_view import SessionEndView
+from wrenify.ui.screens.import_view import ImportView
+from wrenify.ui.screens.karaoke_view import KaraokeView
+from wrenify.ui.screens.library_view import LibraryView
+from wrenify.ui.screens.pre_karaoke_view import PreKaraokeView
+from wrenify.ui.screens.recordings_view import RecordingsView
+from wrenify.ui.screens.results_view import SessionEndView
 from wrenify.ui.theme import THEME, global_stylesheet
 from wrenify.ui.widgets import (
     LOGO_PATH,
@@ -357,7 +357,7 @@ class MainWindow(QMainWindow):
 
     def launch_karaoke_with_song(self, song: Song) -> None:
         """Show the ready screen for a fully-loaded Song."""
-        from wrenify.ui.pre_karaoke_view import PreKaraokeView
+        from wrenify.ui.screens.pre_karaoke_view import PreKaraokeView
 
         self._cleanup_transient_views()
         self._pending_song = song
@@ -374,7 +374,7 @@ class MainWindow(QMainWindow):
             return
 
         from wrenify.karaoke.session import KaraokeSession
-        from wrenify.ui.karaoke_view import KaraokeView
+        from wrenify.ui.screens.karaoke_view import KaraokeView
 
         self.session = KaraokeSession(self._pending_song, parent=self)
         self.karaoke_view = KaraokeView(self.session)
@@ -391,7 +391,7 @@ class MainWindow(QMainWindow):
             and self.session._recorded_audio
         )
 
-        from wrenify.ui.results_view import SessionEndView
+        from wrenify.ui.screens.results_view import SessionEndView
 
         self.end_view = SessionEndView(
             song=self._pending_song,
@@ -412,9 +412,9 @@ class MainWindow(QMainWindow):
 
     def _cleanup_transient_views(self) -> None:
         """Remove and clean up transient views from the stack to prevent memory leaks."""
-        from wrenify.ui.karaoke_view import KaraokeView
-        from wrenify.ui.pre_karaoke_view import PreKaraokeView
-        from wrenify.ui.results_view import SessionEndView
+        from wrenify.ui.screens.karaoke_view import KaraokeView
+        from wrenify.ui.screens.pre_karaoke_view import PreKaraokeView
+        from wrenify.ui.screens.results_view import SessionEndView
 
         # Iterate backwards through stack
         for i in range(self.stack.count() - 1, -1, -1):

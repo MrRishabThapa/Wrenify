@@ -211,7 +211,8 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         console.print(
             "[red]Usage:[/red] "
-            "python -m wrenify.songs.vocal_separator <song.mp3> [output_dir]"
+            "python -m wrenify.songs.pipeline.vocal_separator "
+            "<song.mp3> [output_dir]"
         )
         sys.exit(1)
 

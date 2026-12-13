@@ -23,7 +23,9 @@ from typing import Optional
 
 from loguru import logger
 
-from wrenify.core.config import EXPORT_DIR
+from wrenify.core.paths import EXPORTS_DIR
+
+EXPORT_DIR = EXPORTS_DIR
 
 # Title keywords that signal a bad pick (remakes, effects, vocals)
 BANNED_KEYWORDS: tuple[str, ...] = (
@@ -212,7 +214,8 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         console.print(
             "[red]Usage:[/red] "
-            "python -m wrenify.songs.instrumental \"<title>\" [\"<artist>\"]"
+            "python -m wrenify.songs.pipeline.instrumental "
+            "\"<title>\" [\"<artist>\"]"
         )
         sys.exit(1)
 

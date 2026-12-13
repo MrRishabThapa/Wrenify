@@ -2,7 +2,7 @@
 Wrenify — Full song import pipeline.
 
 Input:  Any song file (MP3/WAV with vocals)
-Output: songs/<artist>_<title>/
+Output: data/songs/<artist>_<title>/
             instrumental.wav   (clean karaoke track)
             vocals.wav         (isolated singing)
             lyrics.lrc         (perfectly timestamped)
@@ -22,13 +22,10 @@ from typing import Callable, Optional
 
 from loguru import logger
 
-from wrenify.core.config import ROOT_DIR
-from wrenify.songs.lrc_generator import LRCGenerator, LRCGeneratorConfig
+from wrenify.core.paths import SONGS_DIR
+from wrenify.songs.pipeline.lrc_generator import LRCGenerator, LRCGeneratorConfig
 from wrenify.songs.song import Song
-from wrenify.songs.vocal_separator import VocalSeparator
-
-SONGS_DIR = ROOT_DIR / "songs"
-
+from wrenify.songs.pipeline.vocal_separator import VocalSeparator
 
 class FullSongImporter:
     """
@@ -108,7 +105,7 @@ class FullSongImporter:
         # Stage 2: Hybrid LRC — clean lyrics (Genius) + Whisper timing
         notify("Stage 2/3: Fetching clean lyrics and aligning...", 75)
 
-        from wrenify.songs.lrc_generator import LRCMode
+        from wrenify.songs.pipeline.lrc_generator import LRCMode
 
         lrc_config = LRCGeneratorConfig(
             mode=LRCMode.HYBRID,  # Clean text + Whisper timing
@@ -244,7 +241,8 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         console.print(
             "[red]Usage:[/red] "
-            "python -m wrenify.songs.full_import <song.mp3 or YouTube URL>"
+            "python -m wrenify.songs.pipeline.full_import "
+            "<song.mp3 or YouTube URL>"
         )
         sys.exit(1)
 

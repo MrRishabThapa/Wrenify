@@ -49,7 +49,7 @@ from PyQt6.QtWidgets import (
 
 from wrenify.audio.capture import AudioCapture
 from wrenify.songs.song import Song
-from wrenify.ui.voice_visualizer import VoiceVisualizer
+from wrenify.ui.widgets.voice_visualizer import VoiceVisualizer
 from wrenify.ui.widgets.glass import PillButton
 from wrenify.video.camera import WebcamCapture
 from wrenify.vision.gestures import GestureDetector, HandGesture

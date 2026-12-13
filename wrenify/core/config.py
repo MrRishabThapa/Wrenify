@@ -14,16 +14,24 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from wrenify.core.paths import (
+    ASSETS_DIR,
+    DATA_DIR,
+    EXPORTS_DIR,
+    MODELS_DIR,
+    PROJECT_ROOT,
+)
+
 load_dotenv()
 
 
 # ─────────────────── Paths ───────────────────
-ROOT_DIR   = Path(__file__).parent.parent.parent
-ASSETS_DIR = ROOT_DIR / "assets"
-EXPORT_DIR = ROOT_DIR / "exports"
-MODELS_DIR = ROOT_DIR / "models"
+# Compatibility names retained for callers that import paths from config.
+ROOT_DIR = PROJECT_ROOT
+EXPORT_DIR = EXPORTS_DIR
 
 # Ensure directories exist
+DATA_DIR.mkdir(exist_ok=True)
 EXPORT_DIR.mkdir(exist_ok=True)
 MODELS_DIR.mkdir(exist_ok=True)
 

@@ -50,7 +50,7 @@ def import_song(audio_path: str, title: str, artist: str, album: str) -> None:
     """Import a song via CLI (advanced users)."""
     from rich.progress import Progress, SpinnerColumn, TextColumn
 
-    from wrenify.songs.full_import import FullSongImporter
+    from wrenify.songs.pipeline.full_import import FullSongImporter
 
     importer = FullSongImporter()
 
@@ -81,7 +81,7 @@ def import_song(audio_path: str, title: str, artist: str, album: str) -> None:
 @cli.command()
 def setup() -> None:
     """Re-run the first-time setup wizard."""
-    from wrenify.core.setup_wizard import run_setup_wizard
+    from wrenify.ui.setup_wizard import run_setup_wizard
     run_setup_wizard(force=True)
 
 
@@ -96,9 +96,9 @@ def library() -> None:
     """List all imported songs."""
     import json
 
-    from wrenify.core.config import ROOT_DIR
+    from wrenify.core.paths import SONGS_DIR
 
-    songs_dir = ROOT_DIR / "songs"
+    songs_dir = SONGS_DIR
     if not songs_dir.exists():
         console.print("[yellow]No songs yet. Import via UI or `wrenify import`[/yellow]")
         return
@@ -126,7 +126,7 @@ def library() -> None:
 def launch_app() -> None:
     """Launch the PyQt6 desktop application."""
     # Check if first run — if so, run setup wizard first
-    from wrenify.core.setup_wizard import is_first_run, run_setup_wizard
+    from wrenify.ui.setup_wizard import is_first_run, run_setup_wizard
 
     if is_first_run():
         console.print("\n[cyan]Welcome to Wrenify! Running first-time setup...[/cyan]\n")
