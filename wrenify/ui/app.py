@@ -24,7 +24,7 @@ from wrenify.karaoke.session import KaraokeSession
 from wrenify.songs.song import Song
 from wrenify.ui.screens.import_view import ImportView
 from wrenify.ui.screens.karaoke_view import KaraokeView
-from wrenify.ui.library_view import LibraryView
+from wrenify.ui.screens.library_view import LibraryView
 from wrenify.ui.pre_karaoke_view import PreKaraokeView
 from wrenify.ui.recordings_view import RecordingsView
 from wrenify.ui.results_view import SessionEndView
