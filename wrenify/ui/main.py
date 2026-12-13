@@ -81,7 +81,7 @@ def import_song(audio_path: str, title: str, artist: str, album: str) -> None:
 @cli.command()
 def setup() -> None:
     """Re-run the first-time setup wizard."""
-    from wrenify.core.setup_wizard import run_setup_wizard
+    from wrenify.ui.setup_wizard import run_setup_wizard
     run_setup_wizard(force=True)
 
 
@@ -126,7 +126,7 @@ def library() -> None:
 def launch_app() -> None:
     """Launch the PyQt6 desktop application."""
     # Check if first run — if so, run setup wizard first
-    from wrenify.core.setup_wizard import is_first_run, run_setup_wizard
+    from wrenify.ui.setup_wizard import is_first_run, run_setup_wizard
 
     if is_first_run():
         console.print("\n[cyan]Welcome to Wrenify! Running first-time setup...[/cyan]\n")
