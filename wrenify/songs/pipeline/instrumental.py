@@ -214,7 +214,8 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         console.print(
             "[red]Usage:[/red] "
-            "python -m wrenify.songs.instrumental \"<title>\" [\"<artist>\"]"
+            "python -m wrenify.songs.pipeline.instrumental "
+            "\"<title>\" [\"<artist>\"]"
         )
         sys.exit(1)
 
