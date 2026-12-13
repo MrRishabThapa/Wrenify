@@ -23,7 +23,7 @@ from typing import Callable, Optional
 from loguru import logger
 
 from wrenify.core.paths import SONGS_DIR
-from wrenify.songs.lrc_generator import LRCGenerator, LRCGeneratorConfig
+from wrenify.songs.pipeline.lrc_generator import LRCGenerator, LRCGeneratorConfig
 from wrenify.songs.song import Song
 from wrenify.songs.vocal_separator import VocalSeparator
 
@@ -105,7 +105,7 @@ class FullSongImporter:
         # Stage 2: Hybrid LRC — clean lyrics (Genius) + Whisper timing
         notify("Stage 2/3: Fetching clean lyrics and aligning...", 75)
 
-        from wrenify.songs.lrc_generator import LRCMode
+        from wrenify.songs.pipeline.lrc_generator import LRCMode
 
         lrc_config = LRCGeneratorConfig(
             mode=LRCMode.HYBRID,  # Clean text + Whisper timing
